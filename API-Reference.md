@@ -1,76 +1,97 @@
 API Reference
 =============
 
-### tokenize
-
-#### Syntax
-
-```javascript
-function tokenize(str: string): TokenList
-function tokenize(arr: string[]): TokenList
-```
-
-### toTokenList
+### map
 
 #### Syntax
 
 ```typescript
-function toTokenList(arr: Term[]): TokenList
+function map(
+  str: string,
+  regexp: RegExp,
+  mapper: (text, start, end, _str) => any,
+  otherwise: (text, start, end, _str) => any,
+  flag: boolean
+): any[]
 ```
 
-### Term
+#### Example
+
+```typescript
+map('give <me> some <tags>', /<[^><]>/,
+  (text, start, end) => ['tag', text, start, end],
+  (text, start, end) => ['text', text, start, end])
+
+/*
+Output:
+
+[ [ 'text', 'give ', 0, 5 ],
+  [ 'tag', '<me>', 5, 9 ],
+  [ 'text', ' some ', 9, 15 ],
+  [ 'tag', '<tags>', 15, 21 ],
+  [ 'text', '', 21, 21 ] ]
+*/
+```
+
+### replace
 
 #### Syntax
 
 ```typescript
-class Term {
-  public tag: string;
-  public text: string;
-  public tokenized: boolean;
-  public data: any;
-
-  constructor(term: Term)
-}
+function replace(
+  arr: any[],
+  matcher: (cur, index, _arr) => boolean,
+  replacer: (cur, index, _arr) => any[]
+): any[]
 ```
 
-### TokenList
+#### Example
+
+```typescript
+replace(
+  [1, 2, 3, 4, 5],
+  item => item % 2 === 0,
+  item => ['is', 'even']
+)
+
+// Output: [ 1, 'is', 'even', 3, 'is', 'even', 5 ]
+```
+
+### mapAndFlatten
 
 #### Syntax
 
 ```typescript
-class TokenList {
-  public terms: Token[]
-
-  constructor(terms: Token[])
-}
+function mapAndFlatten(
+  arr: any[],
+  mapper: (cur, index, _arr) => any[]
+): any[]
 ```
 
-### TokenList.prototype.tag
+#### Example
+
+```typescript
+
+```
+
+### group
 
 #### Syntax
 
 ```typescript
-class TokenList {
-  tag(
-    tagName: string,
-    regexp: RegExp,
-    mapper: (text: string, start: number, end: number, str: string) => any,
-    otherwise: (text: string, start: number, end: number, str: string) => any
-  ): TokenList
-}
+function group(
+  arr: any[],
+  startMatcher: (prev, cur, index, _arr) => boolean,
+  endMatcher: (prev, cur, index, _arr) => boolean,
+  grouper: (startIndex, endIndex, _arr) => any[],
+  others: (startIndex, endIndex, _arr) => any[]
+): any[]
 ```
 
-### TokenList.prototype.split
-
-#### Syntax
+#### Example
 
 ```typescript
-class TokenList {
-  split(
-    tagName: string,
-    regexp: RegExp,
-    mapper: (text: string, start: number, end: number, str: string) => any,
-    otherwise: (text: string, start: number, end: number, str: string) => any
-  ): TokenList
-}
+
 ```
+   
+
