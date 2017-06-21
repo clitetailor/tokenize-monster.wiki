@@ -72,7 +72,7 @@ function termToTokens(term) {
         tokenized: true
       }
     }
-  ).filter(token => !token)
+  ).filter(token => !!token)
 }
 ```
 
