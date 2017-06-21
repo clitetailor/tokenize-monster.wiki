@@ -153,7 +153,7 @@ The final step is to group tokens into groups. Consider the following example:
 let tokens = ["<", "what", ">", "is", "<", "this", ">", "thing", "?"]
 ```
 
-We need to group tag inner contents into tag groups and tag outter contents into common groups. To do that we'll use `group` function:
+We need to group tag inner contents and tag outter contents into tag groups and common groups. To do that we'll use `group` function:
 
 ```javascript
 group(
@@ -180,4 +180,3 @@ Output:
   { tag: 'tag', tokens: [ 'this' ] },
   { tag: 'common', tokens: [ 'thing', '?' ] } ]
 ```
-
