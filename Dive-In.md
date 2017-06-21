@@ -146,3 +146,38 @@ Now we've already have a list of tokens:
     endCol: 33,
     tokenized: true } ]
 ```
+
+The final step is to group tokens into groups. Consider the following example:
+
+```javascript
+let tokens = ["<", "what", ">", "is", "<", "this", ">", "thing", "?"]
+```
+
+We need to group tag inner contents into tag groups and tag outter contents into common groups. To do that we'll use `group` function:
+
+```javascript
+group(
+  ["<", "what", ">", "is", "<", "this", ">", "thing", "?"],
+  (prev, cur) => cur === "<",
+  (prev, cur) => prev === ">",
+  (start, end, arr) => [{
+    tag: 'tag',
+    tokens: arr.slice(start + 1, end - 1)
+  }],
+  (start, end, arr) => [{
+    tag: 'common',
+    tokens: arr.slice(start, end)
+  }]
+)
+```
+
+Output:
+
+```javascript
+[ { tag: 'common', tokens: [] },
+  { tag: 'tag', tokens: [ 'what' ] },
+  { tag: 'common', tokens: [ 'is' ] },
+  { tag: 'tag', tokens: [ 'this' ] },
+  { tag: 'common', tokens: [ 'thing', '?' ] } ]
+```
+
