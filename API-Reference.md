@@ -76,7 +76,14 @@ function mapAndFlatten(
 #### Example
 
 ```typescript
+mapAndFlatten(
+  [1, 2, 3, 4, 5],
+  item => item % 2 === 0
+    ? ['is', 'even']
+    : ['is', 'odd']
+)
 
+// Output: [ 'is', 'odd', 'is', 'even', 'is', 'odd', 'is', 'even', 'is', 'odd' ]
 ```
 
 ### group
@@ -96,7 +103,15 @@ function group(
 #### Example
 
 ```typescript
+group(
+  ["<", "what", ">", "is", "<", "this", ">", "thing", "?"],
+  (prev, cur) => cur === "<",
+  (prev, cur) => prev === ">",
+  (start, end, arr) => [arr.slice(start, end)],
+  (start, end, arr) => arr.slice(start, end)
+)
 
+// Output: [ [ '<', 'what', '>' ], 'is', [ '<', 'this', '>' ], 'thing', '?' ]
 ```
    
 
