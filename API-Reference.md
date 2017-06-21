@@ -1,10 +1,10 @@
 API Reference
 =============
 
-> - [map](map)
-> - [replace](replace)
-> - [mapAndFlatten](mapAndFlatten)
-> - [group](group)
+> - [map](#map)
+> - [replace](#replace)
+> - [mapAndFlatten](#mapAndFlatten)
+> - [group](#group)
 
 ### map
 
