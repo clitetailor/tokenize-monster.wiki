@@ -1,10 +1,29 @@
 API Reference
 =============
 
+> - [tag](#tag)
+> - [toTokenList](#toTokenList)
 > - [map](#map)
 > - [replace](#replace)
 > - [mapAndFlatten](#mapAndFlatten)
 > - [group](#group)
+
+### tag
+
+#### Syntax
+
+```typescript
+function tag(str: string): TokenList;
+function tag(arr: string[]): TokenList;
+```
+
+### toTokenList
+
+#### Syntax
+
+```typescript
+function toTokenList(tokens: Term[]): TokenList;
+```
 
 ### map
 
