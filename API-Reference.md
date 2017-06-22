@@ -2,10 +2,10 @@ API Reference
 =============
 
 > - [tag](#tag)
-> - [toTokenList](#toTokenList)
+> - [toTokenList](#totokenlist)
 > - [map](#map)
 > - [replace](#replace)
-> - [mapAndFlatten](#mapAndFlatten)
+> - [mapAndFlatten](#mapandflatten)
 > - [group](#group)
 
 ### tag
