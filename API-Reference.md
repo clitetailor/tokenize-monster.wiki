@@ -1,12 +1,33 @@
 API Reference
 =============
 
+Table of contents
+-----------------
+
+> Common:
+>
 > - [tag](#tag)
 > - [toTokenList](#totokenlist)
+> - [Term](#term)
+> - [TokenList](#tokenlist)
+>
+> Advance:
+>
 > - [map](#map)
 > - [replace](#replace)
 > - [mapAndFlatten](#mapandflatten)
 > - [group](#group)
+> - [groupable](#groupable)
+> - [deepGroup](#deepgroup)
+> - [unmatch](#unmatch)
+
+Common
+------
+
+
+
+Advance
+-------
 
 ### tag
 
