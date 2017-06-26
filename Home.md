@@ -3,5 +3,5 @@ Welcome to the tokenize-monster wiki!
 Table of contents
 -----------------
 
-> - [API Reference](API-Reference)
-> - [Dive In](Dive-In)
+> - [Getting Started](getting-started)
+> - [API Reference](api-reference)
