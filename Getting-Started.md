@@ -41,13 +41,13 @@ function ignore(text) {
 	return [];
 }
 
-const tokens = matchTag(matchBrace(matchQuote(ignore)))("<what> {are} \"you\" <thinking>?")
+const tokens = matchTag(matchBrace(matchQuote(ignore)))("<what> {do} \"you\" <think>:D")
 
 console.log(tokens)
 /* =>
 [ { tag: 'tag', text: '<what>' },
-  { tag: 'brace', text: '{are}' },
+  { tag: 'brace', text: '{do}' },
   { tag: 'quote', text: '"you"' },
-  { tag: 'tag', text: '<thinking>' } ]
+  { tag: 'tag', text: '<think>' } ]
 */
 ```
