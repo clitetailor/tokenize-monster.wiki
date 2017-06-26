@@ -4,16 +4,7 @@ API Reference
 Table of contents
 -----------------
 
-> Common:
->
-> - [tag](#tag)
-> - [toTokenList](#totokenlist)
-> - [Term](#term)
-> - [TokenList](#tokenlist)
->
-> Advance:
->
-> - [map](#map)
+> - [matchAndMap](#matchandmap)
 > - [replace](#replace)
 > - [mapAndFlatten](#mapandflatten)
 > - [group](#group)
@@ -21,41 +12,16 @@ Table of contents
 > - [deepGroup](#deepgroup)
 > - [unmatch](#unmatch)
 
-Common
-------
-
-
-
-Advance
--------
-
-### tag
+### matchAndMap
 
 #### Syntax
 
 ```typescript
-function tag(str: string): TokenList;
-function tag(arr: string[]): TokenList;
-```
-
-### toTokenList
-
-#### Syntax
-
-```typescript
-function toTokenList(tokens: Term[]): TokenList;
-```
-
-### map
-
-#### Syntax
-
-```typescript
-function map(
+function matchAndMap(
   str: string,
   regexp: RegExp,
-  mapper: (text, start, end, _str) => any,
-  otherwise: (text, start, end, _str) => any,
+  mapper: (text, start, end, _str) => any[],
+  otherwise: (text, start, end, _str) => any[],
   flag: boolean
 ): any[]
 ```
@@ -64,8 +30,8 @@ function map(
 
 ```typescript
 map('give <me> some <tags>', /<[^><]>/,
-  (text, start, end) => ['tag', text, start, end],
-  (text, start, end) => ['text', text, start, end])
+  (text, start, end) => [['tag', text, start, end]],
+  (text, start, end) => [['text', text, start, end]])
 
 /*
 Output:
