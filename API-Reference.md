@@ -29,19 +29,11 @@ function matchAndMap(
 #### Example
 
 ```typescript
-map('give <me> some <tags>', /<[^><]>/,
-  (text, start, end) => [['tag', text, start, end]],
-  (text, start, end) => [['text', text, start, end]])
+matchAndMap('give <me> some <tags>', /<[^><]+>/,
+  (text, start, end) => [[text]],
+  (text, start, end) => [text])
 
-/*
-Output:
-
-[ [ 'text', 'give ', 0, 5 ],
-  [ 'tag', '<me>', 5, 9 ],
-  [ 'text', ' some ', 9, 15 ],
-  [ 'tag', '<tags>', 15, 21 ],
-  [ 'text', '', 21, 21 ] ]
-*/
+// Output: [ 'give ', [ '<me>' ], ' some ', [ '<tags>' ], '' ]
 ```
 
 ### replace
